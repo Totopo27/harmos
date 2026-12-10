@@ -3,11 +3,17 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Max MSP](https://img.shields.io/badge/Cycling_'74-Max_8_%2F_9-purple.svg)](https://cycling74.com/)
 [![Target](https://img.shields.io/badge/Target-Max_SDK_%2F_Min--Devkit-orange.svg)](https://github.com/Cycling74/min-devkit)
+[![Caso real: diesisRosa](https://img.shields.io/badge/Caso_real-diesisRosa-6A1B9A.svg)](https://github.com/Totopo27/diesisRosa)
 
+Harmos genera objetos y patchers para Max/MSP a partir de especificaciones y comprueba que sus entradas y salidas sean compatibles antes de conectarlas.
 
-Meta-traductor y generador de ecosistemas para Cycling '74 Max MSP y Max for Live.
+## diesisRosa: de SuperCollider a Max
 
-Harmos es un framework agnóstico de compilación y orquestación. Su función es tomar código fuente, librerías o algoritmos desarrollados en cualquier lenguaje (C++, Python, Rust, TypeScript) y transmutarlos de forma reproducible al modelo nativo de Max: objetos atómicos (`.mxe64`), módulos DSP de baja latencia (`min.dsp`), controles vectoriales interactivos (`ui_operator`, `jsui`) y patchers estructurados (`.maxpat`, `.amxd`).
+![A la izquierda, el editor de SuperCollider con la afinación tet31 y el preset fmBell. A la derecha, el patch generado abierto en Max 9: la entrada MIDI se conecta a coll tet31.txt y el recorrido continúa hasta poly~ fmVoice 16.](docs/diesisrosa-supercollider-max.png)
+
+En [diesisRosa](https://github.com/Totopo27/diesisRosa), `setTuning(\tet31)` selecciona una escala de **31 divisiones iguales por octava**. En el patch que genera Harmos, esa afinación se reconoce en el selector `tet31.txt` y en la tabla `coll` que recibe las notas MIDI. Siguiendo los cables se llega a `js truax.js` y al módulo polifónico `poly~ fmVoice 16`.
+
+La captura muestra el **caso FM**, no un port de los motores DX7 y Hard-Sync ni una prueba de equivalencia sonora. [Ver el instrumento en SuperCollider](https://github.com/Totopo27/diesisRosa/blob/main/main.scd) · [Ver cómo Harmos genera y comprueba el patch](tests/test_diesis_rosa_main.py).
 
 ---
 
